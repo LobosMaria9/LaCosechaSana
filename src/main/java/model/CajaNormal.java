@@ -59,4 +59,5 @@ public abstract class CajaNormal {
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
     }
+    public abstract double calcularTotal();
 }
