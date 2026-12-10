@@ -1,0 +1,62 @@
+package model;
+
+public abstract class CajaNormal {
+    // Esta es la clase abstracta que tendra: atributos comunes y propios (nivelMaduracion, envaseretornable)
+    // relacion con cliente, constructores , getters y setters y metodo abstracto
+    private String codigo;
+    private double precioBase;
+    private String nivelMaduracion;
+    private boolean envaseRetornable;
+    private Cliente cliente;
+
+    public CajaNormal(){
+
+    }
+    public CajaNormal(String codigo, double precioBase, String nivelMaduracion, boolean envaseRetornable, Cliente cliente){
+        this.codigo = codigo;
+        this.precioBase = precioBase;
+        this.nivelMaduracion = nivelMaduracion;
+        this.envaseRetornable = envaseRetornable;
+        this.cliente = cliente;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
+    }
+
+    public double getPrecioBase() {
+        return precioBase;
+    }
+
+    public void setPrecioBase(double precioBase) {
+        this.precioBase = precioBase;
+    }
+
+    public String getNivelMaduracion() {
+        return nivelMaduracion;
+    }
+
+    public void setNivelMaduracion(String nivelMaduracion) {
+        this.nivelMaduracion = nivelMaduracion;
+    }
+
+    public boolean isEnvaseRetornable() {
+        return envaseRetornable;
+    }
+
+    public void setEnvaseRetornable(boolean envaseRetornable) {
+        this.envaseRetornable = envaseRetornable;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+}
