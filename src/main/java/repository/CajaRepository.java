@@ -24,7 +24,7 @@ public class CajaRepository {
         if (recargoFestivo < 0){
             throw new IllegalArgumentException("El recargo festino no puede ser negativo");
         }
-        if (cajaDao.buscarPorCodigo((caja.getCodigo()) != null)){
+        if (cajaDao.buscarPorCodigo(caja.getCodigo()) != null){
             throw new IllegalStateException("Ya existe una caja con el codigo: " + caja.getCodigo());
         }
         return cajaDao.insertarCajaNavidena(caja, empaqueFestivo.trim(), recargoFestivo);

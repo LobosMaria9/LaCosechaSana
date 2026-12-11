@@ -5,5 +5,7 @@ module com.example.lacosechasana {
 
     opens com.example.lacosechasana to javafx.fxml;
     opens config;
+    opens model to javafx.base;
     exports com.example.lacosechasana;
+    exports model;
 }

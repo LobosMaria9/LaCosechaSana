@@ -176,7 +176,11 @@ public class HelloController {
     }
 
     private void refrescarTabla() {
-        datosTabla.setAll(repository.obtenerTodas());
+        try{
+            datosTabla.setAll(repository.obtenerTodas());
+        }catch (Exception e){
+            lblEstado.setText("Error al cargar cajas: " + e.getMessage());
+        }
     }
 
     private void cargarComunes(CajaNormal caja, double precioBase, Cliente cliente) {

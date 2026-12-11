@@ -30,7 +30,7 @@ public class CajaNavidenia extends CajaNormal {
 
     // Se agrega la validacion de recargo festivo para que evite que sea menos que 0 lanzando un IllegalArgumentException
     public void setRecargoFestivo(double recargoFestivo) {
-        if (recargoFestivo > 0 ){
+        if (recargoFestivo < 0 ){
             throw new IllegalArgumentException("El recargo festivo no puede ser negativo");
         }
         this.recargoFestivo = recargoFestivo;
