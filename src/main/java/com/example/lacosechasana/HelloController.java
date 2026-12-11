@@ -156,6 +156,29 @@ public class HelloController {
 
     }
 
+    //Metodo de Actualizar cajas
+    @FXML
+    private void onActualizarCaja(){
+        try{
+            CajaNormal caja = construirCajaDesdeFormulario();
+            boolean actualizada = repository.actualizarCaja(caja);
+
+            if(actualizada){
+                lblEstado.setText("Caja actualizada en la BD");
+                mostrarAlerta(Alert.AlertType.INFORMATION, "ACTUALIZADA", "Caja actualizada correctamente");
+                onLimpiarFormulario();
+                refrescarTabla();
+            }else{
+                lblEstado.setText("No se encontro caja para actualizar");
+                mostrarAlerta(Alert.AlertType.WARNING, "Sin cambios", "No existia una caja con ese codigo para actualizar");
+            }
+        }catch (NumberFormatException e){
+            mostrarAlerta(Alert.AlertType.WARNING, "Formato invalido", "Revisa que precio, recargo e Id cliente sean numeros validos");
+        }catch (Exception e){
+            mostrarAlerta(Alert.AlertType.WARNING, "Aviso", e.getMessage());
+        }
+    }
+
     @FXML
     private void onListarTodo() {
         txtBuscarCodigo.clear();
@@ -198,5 +221,29 @@ public class HelloController {
         alert.setHeaderText(null);
         alert.setContentText(mensaje);
         alert.showAndWait();
+    }
+    private CajaNormal construirCajaDesdeFormulario(){
+        double precioBase = Double.parseDouble(txtPrecioBase.getText().trim());
+        int clienteId = Integer.parseInt(txtClienteId.getText().trim());
+
+        Cliente cliente = new Cliente();
+        cliente.setId(clienteId);
+
+        if("Navidenia".equalsIgnoreCase(cmbTipoCaja.getValue())){
+            CajaNavidenia navidenia = new CajaNavidenia();
+            cargarComunes(navidenia, precioBase, cliente);
+
+            String empaque = txtEmpaqueFestivo.getText().trim();
+            double recargo = Double.parseDouble(txtRecargoFestivo.getText().trim());
+            navidenia.setEmpaqueFestivo(empaque);
+            navidenia.setRecargoFestivo(recargo);
+            return navidenia;
+        }else{
+            CajaTropical tropical = new CajaTropical();
+            cargarComunes(tropical, precioBase, cliente);
+            tropical.setPaisOrigen(txtPaisOrigen.getText().trim());
+            tropical.setRequiereRefrigeracion(chkRequiereRefrigeracion.isSelected());
+            return tropical;
+        }
     }
 }

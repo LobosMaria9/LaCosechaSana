@@ -70,6 +70,7 @@
         <TextField fx:id="txtBuscarCodigo" promptText="Ej: NAV-001"/>
         <Button text="Buscar" onAction="#onBuscarCaja"/>
         <Button text="Eliminar" onAction="#onEliminarCaja"/>
+        <Button text="Actualizar" onAction="#onActualizarCaja"/>
         <Button text="Listar Todo" onAction="#onListarTodo"/>
     </HBox>
 
