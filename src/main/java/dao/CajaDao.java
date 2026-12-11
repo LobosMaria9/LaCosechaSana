@@ -10,11 +10,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
 public class CajaDao {
-    // DAO para insertar, consultar y eliminar registros de la tabla Caja en MySQL y mapearlos al modelo.
+    // DAO para insertar, consultar, actualizar y eliminar registros de la tabla Caja en MySQL y mapearlos al modelo.
 
     public boolean insertarCajaNavidena(CajaNavidenia caja, String empaqueFestivo, double recargoFestivo) {
         // Valida que la caja y su cliente existan antes de guardar en la BD
@@ -136,6 +137,61 @@ public class CajaDao {
             return stmt.executeUpdate() > 0;
         } catch (SQLException e) {
             System.out.println("Error al eliminar caja: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean actualizarCaja(CajaNormal caja) {
+        if (caja == null || caja.getCodigo() == null || caja.getCodigo().isBlank()) {
+            throw new IllegalArgumentException("La caja y su código son obligatorios para actualizar.");
+        }
+        if (caja.getCliente() == null || caja.getCliente().getId() <= 0) {
+            throw new IllegalArgumentException("Debe asociar un cliente válido.");
+        }
+
+        String sql = """
+                UPDATE Caja SET
+                    precio_base = ?,
+                    nivel_maduracion = ?,
+                    envase_retornable = ?,
+                    empaque_festivo = ?,
+                    recargo_festivo = ?,
+                    pais_origen = ?,
+                    requiere_refrigeracion = ?,
+                    cliente_id = ?
+                WHERE codigo = ?
+                """;
+
+        try (Connection conn = ConexionBD.obtenerConexion();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setDouble(1, caja.getPrecioBase());
+            stmt.setString(2, caja.getNivelMaduracion());
+            stmt.setBoolean(3, caja.isEnvaseRetornable());
+
+            if (caja instanceof CajaNavidenia navidena) {
+                stmt.setString(4, navidena.getEmpaqueFestivo());
+                stmt.setDouble(5, navidena.getRecargoFestivo());
+                stmt.setNull(6, Types.VARCHAR);
+                stmt.setNull(7, Types.BOOLEAN);
+            } else if (caja instanceof CajaTropical tropical) {
+                stmt.setNull(4, Types.VARCHAR);
+                stmt.setNull(5, Types.DOUBLE);
+                stmt.setString(6, tropical.getPaisOrigen());
+                stmt.setBoolean(7, tropical.isRequiereRefrigeracion());
+            } else {
+                stmt.setNull(4, Types.VARCHAR);
+                stmt.setNull(5, Types.DOUBLE);
+                stmt.setNull(6, Types.VARCHAR);
+                stmt.setNull(7, Types.BOOLEAN);
+            }
+
+            stmt.setInt(8, caja.getCliente().getId());
+            stmt.setString(9, caja.getCodigo().trim());
+
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Error al actualizar caja: " + e.getMessage());
             return false;
         }
     }

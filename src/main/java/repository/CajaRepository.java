@@ -32,7 +32,7 @@ public class CajaRepository {
     public boolean registrarCajaTropical(CajaTropical caja){
         validarCajaComun(caja);
         if (caja.getPaisOrigen() == null || caja.getPaisOrigen().isBlank()){
-            throw new IllegalStateException("Ya existe un caja con ese codigo: " + caja.getCodigo());
+            throw new IllegalStateException("El pais de origen es obligatorio " + caja.getCodigo());
         }
         return cajaDao.insertarCajaTropical(caja);
     }
@@ -51,6 +51,26 @@ public class CajaRepository {
         }
         return cajaDao.eliminarPorCodigo(codigo.trim());
     }
+    // Aqui agrego el metodo actualizar
+    public boolean actualizarCaja(CajaNormal caja){
+        validarCajaComun(caja);
+
+        if (caja instanceof CajaNavidenia navidenia){
+            if (navidenia.getEmpaqueFestivo() == null || navidenia.getEmpaqueFestivo().isBlank()){
+                throw new IllegalArgumentException("El empaque festivo es obligatorio");
+            }
+            if (navidenia.getRecargoFestivo() < 0){
+                throw new IllegalArgumentException("El recargo festivo no puede ser negativo");
+            }
+        }else if (caja instanceof CajaTropical tropical){
+            if (tropical.getPaisOrigen() == null || tropical.getPaisOrigen().isBlank()){
+                throw new IllegalArgumentException("El pais de origen es obligatorio");
+            }
+        }
+        return cajaDao.actualizarCaja(caja);
+    }
+
+
     public void validarCajaComun(CajaNormal caja){
         if (caja == null){
             throw new IllegalArgumentException("La caja no puede ser nula");

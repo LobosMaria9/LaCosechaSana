@@ -153,6 +153,7 @@ public class HelloController {
         } catch (Exception e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Eliminar", e.getMessage());
         }
+
     }
 
     @FXML
