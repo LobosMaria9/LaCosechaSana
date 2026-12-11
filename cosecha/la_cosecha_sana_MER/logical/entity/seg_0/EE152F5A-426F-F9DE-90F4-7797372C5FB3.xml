@@ -1,0 +1,100 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="EE152F5A-426F-F9DE-90F4-7797372C5FB3" name="CLIENTE">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:18:26 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="rut" id="15C19E1A-24CE-D190-0A48-2BC5EF7DD2A9">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:24:28 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>9</dataTypePrecision>
+<ownDataTypeParameters>,9,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre" id="A332FC7E-A176-EC95-F95F-180165A0136A">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:24:54 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="celular" id="B8106A20-4031-B272-1C8C-44A195185F7F">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:26:10 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypeScale>12</dataTypeScale>
+<ownDataTypeParameters>,,12</ownDataTypeParameters>
+</Attribute>
+<Attribute name="telefono_fijo" id="F99A8B3D-54B5-906F-D57F-EB57EF4F4C8B">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:26:16 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypeScale>12</dataTypeScale>
+<ownDataTypeParameters>,,12</ownDataTypeParameters>
+</Attribute>
+<Attribute name="correo" id="895B8791-3E63-5F3B-BB20-30962F2FFB34">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:26:43 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="B5706FEB-FDA1-B91D-8423-5504781C6705" name="CLIENTE PK">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:24:35 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>15C19E1A-24CE-D190-0A48-2BC5EF7DD2A9</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

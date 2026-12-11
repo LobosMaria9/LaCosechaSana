@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="la_cosecha_sana_MER" id="323A5AD7-CA83-0F2E-70B7-1B90AED3C193" version="3.5">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:17:46 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>323A5AD7-CA83-0F2E-70B7-1B90AED3C193</designId>
+</OSDM_Design>

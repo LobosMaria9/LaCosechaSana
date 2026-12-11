@@ -1,0 +1,87 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="51DB8032-2807-23EA-BBCC-2C40C8988CE1" name="CLIENTE">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>EE152F5A-426F-F9DE-90F4-7797372C5FB3</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="rut" id="2EE43F93-0FA8-C868-30B4-0EDD1E2CD54B">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>15C19E1A-24CE-D190-0A48-2BC5EF7DD2A9</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>9</dataTypePrecision>
+<ownDataTypeParameters>,9,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre" id="4BA5DF7F-E3B4-409C-A367-BB1F54801603">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>A332FC7E-A176-EC95-F95F-180165A0136A</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="celular" id="E3EBEC5D-2916-1443-DD9B-816E8B63828B">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>B8106A20-4031-B272-1C8C-44A195185F7F</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypeScale>12</dataTypeScale>
+<ownDataTypeParameters>,,12</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="telefono_fijo" id="58582EC6-9C22-E23F-27C4-0DDDD95B66AD">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>F99A8B3D-54B5-906F-D57F-EB57EF4F4C8B</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypeScale>12</dataTypeScale>
+<ownDataTypeParameters>,,12</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="correo" id="FB99074C-E7A5-96BA-F5ED-85E4407B20E2">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>895B8791-3E63-5F3B-BB20-30962F2FFB34</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="71AE2091-1F83-4C60-26F4-EA6E0DAB0F9F" name="CLIENTE_PK">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>B5706FEB-FDA1-B91D-8423-5504781C6705</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2EE43F93-0FA8-C868-30B4-0EDD1E2CD54B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,165 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="00F55016-F004-4238-0CD5-7DF759F8AAD0" name="CAJA">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>7E5AC463-91EA-C5CA-DF42-1A8C07C3ADBF</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="codigo" id="1197648E-EE11-F795-3CA9-91DF230AAC91">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>73B5A767-74BB-12B8-7078-E6800B7D2093</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypeScale>7</dataTypeScale>
+<ownDataTypeParameters>,,7</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="precio_base" id="76A4A23F-6696-4A6D-8B37-37C957E5CC67">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>A06E21A9-C4AD-AEEE-EB89-C258739968B9</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypeScale>10</dataTypeScale>
+<ownDataTypeParameters>,,10</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nivel_maduracion" id="B95E4149-20E3-F519-7EE9-1573F4310F3C">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>F8BC305F-CE78-CB4E-A08C-92C3185F8CAF</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25</dataTypeSize>
+<ownDataTypeParameters>25,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="envase_retornable" id="A8AA9E97-892F-BDC2-7009-F11F96A0D64B">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>E984851B-7BA4-6AEB-6F59-BF05C6C6E35F</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>2</dataTypeSize>
+<ownDataTypeParameters>2,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="empaque_festivo" id="3E9509BF-94AB-B5C4-94CD-8006D20F2624">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>7E0108E8-63E9-7F6F-562B-C5BFD9430F59</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>2</dataTypeSize>
+<ownDataTypeParameters>2,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="recargo_festivo" id="9317E70F-F590-561D-0344-6EE56550E9DC">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>AA71F725-954C-62CB-4E9D-BABF2FA3FF68</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypeScale>10</dataTypeScale>
+<ownDataTypeParameters>,,10</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="pais_origen" id="B946FDD5-9296-BAB3-D30C-5F8DA6450F14">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>A925FB1C-544F-4AC8-9ED2-0F16DDDDDF10</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>35</dataTypeSize>
+<ownDataTypeParameters>35,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="requiere_refrigeracion" id="3178F103-C006-BF06-4287-C2D4349AC3C3">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>7228BECE-318F-4DF3-1420-A3AC01EED778</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>2</dataTypeSize>
+<ownDataTypeParameters>2,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CLIENTE_rut" id="3376912E-78B7-64D8-C443-D66EB9A53CA7">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>23AF68B0-272D-AC22-C03F-5E9A4EC471F5</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>9</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="22992AF1-9BB4-B0A3-35FA-49C849B0343F" referredColumn="2EE43F93-0FA8-C868-30B4-0EDD1E2CD54B"/>
+</associations>
+</Column>
+<Column name="tipo_caja" id="1AB3E5C1-717F-72D9-BD9B-B6E77A0C9BDE">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>25EC5F69-05BC-25B0-8C64-63EFEB7E8359</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="B6272166-753E-2BD1-35A1-C0EF2952DE5B" name="CAJA_PK">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>2FFDE454-50F3-95FB-9CA2-937E6C889F5A</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1197648E-EE11-F795-3CA9-91DF230AAC91"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="2F0B4920-7FA1-0A1F-9330-4F406682B09D" name="CAJA_CLIENTE_FK">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:31:42 UTC</createdTime>
+<generatorID>0C302D9C-CC0A-5C3B-BF49-2C68746362BB</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3376912E-78B7-64D8-C443-D66EB9A53CA7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

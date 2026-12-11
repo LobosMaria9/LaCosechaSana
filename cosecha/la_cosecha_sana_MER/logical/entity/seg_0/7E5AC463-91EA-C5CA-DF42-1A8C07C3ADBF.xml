@@ -1,0 +1,170 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="7E5AC463-91EA-C5CA-DF42-1A8C07C3ADBF" name="CAJA">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:18:37 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="codigo" id="73B5A767-74BB-12B8-7078-E6800B7D2093">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:27:04 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypeScale>7</dataTypeScale>
+<ownDataTypeParameters>,,7</ownDataTypeParameters>
+</Attribute>
+<Attribute name="precio_base" id="A06E21A9-C4AD-AEEE-EB89-C258739968B9">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:28:06 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypeScale>10</dataTypeScale>
+<ownDataTypeParameters>,,10</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nivel_maduracion" id="F8BC305F-CE78-CB4E-A08C-92C3185F8CAF">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:28:25 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25</dataTypeSize>
+<ownDataTypeParameters>25,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="envase_retornable" id="E984851B-7BA4-6AEB-6F59-BF05C6C6E35F">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:28:34 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>2</dataTypeSize>
+<ownDataTypeParameters>2,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="empaque_festivo" id="7E0108E8-63E9-7F6F-562B-C5BFD9430F59">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:28:57 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>2</dataTypeSize>
+<ownDataTypeParameters>2,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="recargo_festivo" id="AA71F725-954C-62CB-4E9D-BABF2FA3FF68">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:29:12 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypeScale>10</dataTypeScale>
+<ownDataTypeParameters>,,10</ownDataTypeParameters>
+</Attribute>
+<Attribute name="pais_origen" id="A925FB1C-544F-4AC8-9ED2-0F16DDDDDF10">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:29:17 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>35</dataTypeSize>
+<ownDataTypeParameters>35,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="requiere_refrigeracion" id="7228BECE-318F-4DF3-1420-A3AC01EED778">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:29:31 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>2</dataTypeSize>
+<ownDataTypeParameters>2,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="rut" id="23AF68B0-272D-AC22-C03F-5E9A4EC471F5">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:30:03 UTC</createdTime>
+<generatorID>0C302D9C-CC0A-5C3B-BF49-2C68746362BB</generatorID>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<referedAttribute>15C19E1A-24CE-D190-0A48-2BC5EF7DD2A9</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>9</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tipo_caja" id="25EC5F69-05BC-25B0-8C64-63EFEB7E8359">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:30:48 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="2FFDE454-50F3-95FB-9CA2-937E6C889F5A" name="CAJA PK">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:28:05 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>73B5A767-74BB-12B8-7078-E6800B7D2093</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

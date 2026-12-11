@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_2" directorySegmentName="seg_0" id="0C302D9C-CC0A-5C3B-BF49-2C68746362BB">
+<createdBy>Anek</createdBy>
+<createdTime>2026-12-11 20:30:03 UTC</createdTime>
+<ownerDesignName>la_cosecha_sana_MER</ownerDesignName>
+<engineerTo>
+<item key="A2C51D62-1C0E-6062-EF0B-9C47747688A0" value="true"/>
+</engineerTo>
+<sourcePk>B5706FEB-FDA1-B91D-8423-5504781C6705</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>EE152F5A-426F-F9DE-90F4-7797372C5FB3</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>7E5AC463-91EA-C5CA-DF42-1A8C07C3ADBF</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>
