@@ -60,4 +60,19 @@ public abstract class CajaNormal {
         this.cliente = cliente;
     }
     public abstract double calcularTotal();
+
+    //Agrego una sobrecarga para que calcule el descuento en pesos
+    public double calcularTotal(double descuento){
+        if (descuento < 0){
+            throw new IllegalArgumentException("El descuento no puede ser negativo"); //Esto evita valores negativos con error claro y especifico
+        }
+        double totalDescuento = calcularTotal() - descuento;
+        return Math.max(0, totalDescuento);
+    }
+    @Override // El Override se encarga de: Usar el calcularTotal() de cada subclase y resta un descuento sin bajar de 0
+    public String toString(){
+        // EL toString nos sirven para reviar rapido los datos de la clase caja sin que salga un codigo raro de memoria
+        String nombreCliente = (cliente != null) ? cliente.toString() : "Sin cliente";
+        return "Caja [" + codigo + "] - Maduracion " + nivelMaduracion + "- Base: " + precioBase + "- Retornable: " + (envaseRetornable ? "Si" : "No") + "- Cliente: " + nombreCliente;
+    }
 }

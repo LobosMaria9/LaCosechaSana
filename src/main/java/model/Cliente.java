@@ -32,8 +32,11 @@ public class Cliente {
     public String getNombre() {
         return nombre;
     }
-
+    //Le agrego una validacion para evitar que quede vacio o nulo para pdroteger el dato
     public void setNombre(String nombre) {
+        if (nombre == null || nombre.isBlank()){ //Detecta si no se envio el nombre (null), si esta vacio ("") o si solo tiene espacios ("  ")
+            throw  new IllegalArgumentException("El nombre del cliente no puede estar vacio");
+        }
         this.nombre = nombre;
     }
 
@@ -59,5 +62,10 @@ public class Cliente {
 
     public void setCorreo(String correo) {
         this.correo = correo;
+    }
+    //Se agrega el toString para que asi en la clase cajaNormal muestre el cliente, que salga el nombre, el correo, celular, etc en vez de un codigo raro de memoria
+    @Override
+    public String toString(){
+        return nombre + (correo != null && !correo.isBlank() ? "(" + correo + ")" : "");
     }
 }

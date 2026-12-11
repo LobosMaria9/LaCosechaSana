@@ -32,7 +32,12 @@ public class CajaTropical extends CajaNormal {
     }
     @Override
     public double calcularTotal(){
-        double extraRefrigeracion = requiereRefrigeracion ? 2.50 : 0.0;
+        double extraRefrigeracion = requiereRefrigeracion ? 2500.0 : 0.0;
         return getPrecioBase() + extraRefrigeracion;
+    }
+    //Agrego un toString para que muestre el país de origen y si requiere refrigeracion junto con los datos de la clase abstracta
+    @Override
+    public String toString(){
+        return super.toString() + " - Tropical [Pais: " + paisOrigen + ", Refrigeracion: " + (requiereRefrigeracion ? "Si" : "No") + "]";
     }
 }
