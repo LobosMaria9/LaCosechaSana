@@ -1,6 +1,7 @@
 package repository;
 
 import dao.CajaDao;
+import model.CajaBasica;
 import model.CajaNavidenia;
 import model.CajaNormal;
 import model.CajaTropical;
@@ -36,6 +37,13 @@ public class CajaRepository {
         }
         return cajaDao.insertarCajaTropical(caja);
     }
+    public boolean registrarCajaNormal(CajaBasica caja){
+        validarCajaComun(caja);
+        if (cajaDao.buscarPorCodigo(caja.getCodigo()) != null){
+            throw new IllegalStateException("Ya existe una caja con el codigo: " + caja.getCodigo());
+        }
+        return cajaDao.insertarCajaNormal(caja);
+    }
     public List<CajaNormal> obtenerTodas(){
         return cajaDao.listarCajas();
     }
@@ -51,7 +59,7 @@ public class CajaRepository {
         }
         return cajaDao.eliminarPorCodigo(codigo.trim());
     }
-    // Aqui agrego el metodo actualizar
+
     public boolean actualizarCaja(CajaNormal caja){
         validarCajaComun(caja);
 

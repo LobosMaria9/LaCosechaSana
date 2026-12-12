@@ -1,6 +1,7 @@
 package dao;
 
 import config.ConexionBD;
+import model.CajaBasica;
 import model.CajaNavidenia;
 import model.CajaNormal;
 import model.CajaTropical;
@@ -15,10 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CajaDao {
-    // DAO para insertar, consultar, actualizar y eliminar registros de la tabla Caja en MySQL y mapearlos al modelo.
 
     public boolean insertarCajaNavidena(CajaNavidenia caja, String empaqueFestivo, double recargoFestivo) {
-        // Valida que la caja y su cliente existan antes de guardar en la BD
         if (caja == null || caja.getCliente() == null) {
             throw new IllegalArgumentException("La caja y su cliente son obligatorios.");
         }
@@ -40,7 +39,7 @@ public class CajaDao {
             stmt.setBoolean(4, caja.isEnvaseRetornable());
             stmt.setString(5, empaqueFestivo);
             stmt.setDouble(6, recargoFestivo);
-            stmt.setInt(7, caja.getCliente().getId()); // Ajustar si Cliente usa otro getter
+            stmt.setInt(7, caja.getCliente().getId());
 
             return stmt.executeUpdate() > 0;
         } catch (SQLException e) {
@@ -76,6 +75,35 @@ public class CajaDao {
             return stmt.executeUpdate() > 0;
         } catch (SQLException e) {
             System.out.println("Error al insertar caja tropical: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean insertarCajaNormal(CajaBasica caja) {
+        if (caja == null || caja.getCliente() == null) {
+            throw new IllegalArgumentException("La caja normal y su cliente son obligatorios.");
+        }
+
+        String sql = """
+                INSERT INTO Caja (
+                    codigo, precio_base, nivel_maduracion, envase_retornable,
+                    tipo_caja, empaque_festivo, recargo_festivo, pais_origen,
+                    requiere_refrigeracion, cliente_id
+                ) VALUES (?, ?, ?, ?, 'NORMAL', NULL, NULL, NULL, NULL, ?)
+                """;
+
+        try (Connection conn = ConexionBD.obtenerConexion();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, caja.getCodigo());
+            stmt.setDouble(2, caja.getPrecioBase());
+            stmt.setString(3, caja.getNivelMaduracion());
+            stmt.setBoolean(4, caja.isEnvaseRetornable());
+            stmt.setInt(5, caja.getCliente().getId());
+
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Error al insertar caja normal: " + e.getMessage());
             return false;
         }
     }
@@ -196,8 +224,6 @@ public class CajaDao {
         }
     }
 
-    // Convierte la fila actual del ResultSet en el objeto del modelo correspondiente.
-    // Devuelve null si el tipo de caja no se reconoce.
     private CajaNormal mapearCaja(ResultSet rs) throws SQLException {
         String tipo = rs.getString("tipo_caja");
         CajaNormal caja = null;
@@ -212,6 +238,8 @@ public class CajaDao {
             tropical.setPaisOrigen(rs.getString("pais_origen"));
             tropical.setRequiereRefrigeracion(rs.getBoolean("requiere_refrigeracion"));
             caja = tropical;
+        } else if ("NORMAL".equalsIgnoreCase(tipo)) {
+            caja = new CajaBasica();
         }
 
         if (caja != null) {
@@ -221,7 +249,7 @@ public class CajaDao {
             caja.setEnvaseRetornable(rs.getBoolean("envase_retornable"));
 
             Cliente cliente = new Cliente();
-            cliente.setId(rs.getInt("cliente_id")); // Ajustar si Cliente usa otro setter
+            cliente.setId(rs.getInt("cliente_id"));
             caja.setCliente(cliente);
         }
         return caja;

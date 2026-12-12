@@ -11,6 +11,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import model.CajaBasica;
 import model.CajaNavidenia;
 import model.CajaNormal;
 import model.CajaTropical;
@@ -45,7 +46,7 @@ public class HelloController {
 
     @FXML
     public void initialize() {
-        cmbTipoCaja.setItems(FXCollections.observableArrayList("NAVIDENIA", "TROPICAL"));
+        cmbTipoCaja.setItems(FXCollections.observableArrayList("NORMAL", "NAVIDENIA", "TROPICAL"));
         cmbTipoCaja.getSelectionModel().selectFirst();
 
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
@@ -61,13 +62,16 @@ public class HelloController {
     }
 
     private void actualizarCamposPorTipo() {
-        boolean esNavidena = "NAVIDENIA".equalsIgnoreCase(cmbTipoCaja.getValue());
+        String tipo = cmbTipoCaja.getValue();
+        boolean esNavidena = "NAVIDENIA".equalsIgnoreCase(tipo);
+        boolean esTropical = "TROPICAL".equalsIgnoreCase(tipo);
+
 
         txtEmpaqueFestivo.setDisable(!esNavidena);
         txtRecargoFestivo.setDisable(!esNavidena);
 
-        txtPaisOrigen.setDisable(esNavidena);
-        chkRequiereRefrigeracion.setDisable(esNavidena);
+        txtPaisOrigen.setDisable(!esTropical);
+        chkRequiereRefrigeracion.setDisable(!esTropical);
     }
 
     @FXML
@@ -80,7 +84,12 @@ public class HelloController {
             cliente.setId(clienteId);
 
             boolean guardada;
-            if ("NAVIDENIA".equalsIgnoreCase(cmbTipoCaja.getValue())) {
+            if ("NORMAL".equalsIgnoreCase(cmbTipoCaja.getValue())) {
+                CajaBasica normal = new CajaBasica();
+                cargarComunes(normal, precioBase, cliente);
+
+                guardada = repository.registrarCajaNormal(normal);
+            } else if ("NAVIDENIA".equalsIgnoreCase(cmbTipoCaja.getValue())) {
                 CajaNavidenia navidena = new CajaNavidenia();
                 cargarComunes(navidena, precioBase, cliente);
 
@@ -156,7 +165,7 @@ public class HelloController {
 
     }
 
-    //Metodo de Actualizar cajas
+
     @FXML
     private void onActualizarCaja(){
         try{
@@ -229,7 +238,11 @@ public class HelloController {
         Cliente cliente = new Cliente();
         cliente.setId(clienteId);
 
-        if("Navidenia".equalsIgnoreCase(cmbTipoCaja.getValue())){
+        if("NORMAL".equalsIgnoreCase(cmbTipoCaja.getValue())){
+            CajaBasica normal = new CajaBasica();
+            cargarComunes(normal, precioBase, cliente);
+            return normal;
+        }else if("Navidenia".equalsIgnoreCase(cmbTipoCaja.getValue())){
             CajaNavidenia navidenia = new CajaNavidenia();
             cargarComunes(navidenia, precioBase, cliente);
 
